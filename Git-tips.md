@@ -10,7 +10,7 @@ Also we need some terminology:
 ## What is bad
 -   merge commits to your master
 
-![merge commits to your master]()
+![merge commits to your master](http://i.imgur.com/B8SOqAe.png)
 
 
 The thing in a screenshot above is called a **merge commit**. It happens when you pull from a remote and you have changes that remote doesn't have. Merge commit is just a commit that informs that **one branch was merged into the other branch** (most commonly fork branch into the main repository branch). Of course it's very useful to know what and when was merged, but the merging we're talking about is done to the **main repository**.
