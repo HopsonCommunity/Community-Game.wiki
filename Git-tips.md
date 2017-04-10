@@ -27,6 +27,10 @@ For example: you're implementing an inventory system.
     $ git branch inventory
     $ git checkout inventory
     ```
+    or do both in one step.
+    ```
+    $ git checkout -b inventory
+    ```
 
 2.  You create some files and commit them.
     ```
