@@ -13,29 +13,27 @@ Components are just a way to store some variables. You can look examples of them
 
 A System is responsible for the behaviour of entities. Let's look at an example in code:
 
-`   
-    class System
+`   class System
     {
     public:
         virtual void update(const Timestep& ts, Entity* entity) {};
-    };
-`
+    };`
+
 _The base class for systems. Each system has an update method which takes two parameters:
 1. Timestep: the time that has passed since the last update a.k.a delta time
 2. A pointer to the entity which is currently processed. (We will look at this later)_
 
 Now let's look at an implementation of a system. The movement system's update method:
 
-`
-        void MoveSystem::update(const Timestep& ts, Entity* entity)
+`       void MoveSystem::update(const Timestep& ts, Entity* entity)
         {
             // This is how you can get components from an entity. 
             // Returns nullptr if an entity doesn't have the specified component
             // Prefix entity components with c_
 	    PositionComponent* c_pos = entity->getComponent<PositionComponent>();
 	    VelocityComponent* c_vel = entity->getComponent<VelocityComponent>();
-	    CollisionComponent* c_col = entity->getComponent<CollisionComponent>();
-    
+	    CollisionComponent* c_col = entity->getComponent<CollisionComponent>();`
+`
 	    if (c_pos && c_vel) // In this case for the movement system it requires that the entity has position and velocity components. This if statement is the same as: "if (c_pos != nullptr && c_vel != nullptr)"
 	    { 
                     // For now collision is disabled
