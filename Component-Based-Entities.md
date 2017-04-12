@@ -25,6 +25,7 @@ _The base class for systems. Each system has an update method which takes two pa
 2. A pointer to the entity which is currently processed. (We will look at this later)_
 
 Now let's look at an implementation of a system. The movement system's update method:
+
 `
     void MoveSystem::update(const Timestep& ts, Entity* entity)
     {
