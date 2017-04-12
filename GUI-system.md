@@ -15,3 +15,14 @@ To add a component like button or slider, call `addComponent()` with a class ins
 * `void clickAndHold(int x, int y)`: This function will be called when the user holds onto a UI element, and will only be called after `click()`. x and y are relative position to the top-left corner of the UI element.
 * `void none()`: This function will be called if the curser isn't ontop of the UI element. Use that function to reset the sprite to a non-pressed and non-hovered state.
 * `void render(sf::RenderWindow& window)`: This function will be called to render the UI element to the window specified. Use m_transform of the base to calculate the sprite position. You can also render multiple sprites, as seen in the slider class
+
+# Using the UI system in code
+## Using buttons
+Buttons are easy to use. You define the label of the button, its dimensions and position, and set a callback.
+### Setting a label
+Just create a new UI::Label(sf::Text) object and give it to the first parameter of the UIButton constructor.
+### Setting the dimensions and position
+Use a sf::Rect<int> instance to define the position.
+### Setting the callback
+The callback will be called when the user clicks on the button. If you just want a static function to be a callback, just pass &FunctionName to the constructor. However, if the function you want as a callback is the member of a class, you have to use std::bind to bind the function pointer to a class. Use std::bind(&Class::Function, pointerToTheInstance).
+Example: You have a class Foo and you want UIButton to call bar. Inside the foo class, just do std::bind(&Foo::bar, this).
