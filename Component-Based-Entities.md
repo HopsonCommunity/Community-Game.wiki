@@ -36,9 +36,7 @@ Now let's look at an implementation of a system. The movement system's update me
 	    VelocityComponent* c_vel = entity->getComponent<VelocityComponent>();
 	    CollisionComponent* c_col = entity->getComponent<CollisionComponent>();
     
-	    if (c_pos && c_vel) // In this case for the movement system it requires that the entity
-                                // has position and velocity components. This if statement is the same
-                                // as: "if (c_pos != nullptr && c_vel != nullptr)"
+	    if (c_pos && c_vel) // In this case for the movement system it requires that the entity has position and velocity components. This if statement is the same as: "if (c_pos != nullptr && c_vel != nullptr)"
 	    { 
                     // For now collision is disabled
 	    	    auto colliding = std::make_pair(false, false);
