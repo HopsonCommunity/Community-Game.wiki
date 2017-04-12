@@ -67,15 +67,14 @@ m_updateSystems.push_back(std::make_unique<Framework::MoveSystem>());
 
 Each update of level the following code is called:
 `
-                    for (uint i = 0; i < m_entities.size(); i++)
-			if (m_entities[i] != nullptr)
-			{
-				Framework::Entity* e = m_entities[i];
-				for (auto& system : m_updateSystems)
-					system->update(ts, e);
-	
-				e->update(ts);
-			}
+for (uint i = 0; i < m_entities.size(); i++)
+    if (m_entities[i] != nullptr)
+    {
+	Framework::Entity* e = m_entities[i];
+	for (auto& system : m_updateSystems)
+		system->update(ts, e);
+	e->update(ts);
+    }
 `
 _What is happening here? Each update we loop through all the entities that are in the level and for each of them we feed each system the entity. If you look above you can see an example of a system update method. The system then modifies entities components in whatever way it wants._
 
