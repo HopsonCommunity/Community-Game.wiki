@@ -13,7 +13,8 @@ Components are just a way to store some variables. You can look examples of them
 
 A System is responsible for the behaviour of entities. Let's look at an example in code:
 
-`   class System
+`   
+    class System
     {
     public:
         virtual void update(const Timestep& ts, Entity* entity) {};
@@ -25,8 +26,8 @@ _The base class for systems. Each system has an update method which takes two pa
 
 Now let's look at an implementation of a system. The movement system's update method:
 `
-void MoveSystem::update(const Timestep& ts, Entity* entity)
-{
+    void MoveSystem::update(const Timestep& ts, Entity* entity)
+    {
         // This is how you can get components from an entity. 
         // Returns nullptr if an entity doesn't have the specified component
         // Prefix entity components with c_
@@ -62,19 +63,19 @@ The level class has a vector of all the entities that are in the level. It also 
 
 Systems are added in the Level constructor:
 `
-m_updateSystems.push_back(std::make_unique<Framework::MoveSystem>());
+    m_updateSystems.push_back(std::make_unique<Framework::MoveSystem>());
 `
 
 Each update of level the following code is called:
 `
-for (uint i = 0; i < m_entities.size(); i++)
-    if (m_entities[i] != nullptr)
-    {
-	Framework::Entity* e = m_entities[i];
-	for (auto& system : m_updateSystems)
-		system->update(ts, e);
-	e->update(ts);
-    }
+    for (uint i = 0; i < m_entities.size(); i++)
+        if (m_entities[i] != nullptr)
+        {
+	    Framework::Entity* e = m_entities[i];
+	    for (auto& system : m_updateSystems)
+	    	system->update(ts, e);
+	    e->update(ts);
+        }
 `
 _What is happening here? Each update we loop through all the entities that are in the level and for each of them we feed each system the entity. If you look above you can see an example of a system update method. The system then modifies entities components in whatever way it wants._
 
