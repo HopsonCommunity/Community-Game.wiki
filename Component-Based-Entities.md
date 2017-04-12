@@ -27,34 +27,34 @@ _The base class for systems. Each system has an update method which takes two pa
 Now let's look at an implementation of a system. The movement system's update method:
 
 `
-    void MoveSystem::update(const Timestep& ts, Entity* entity)
-    {
-        // This is how you can get components from an entity. 
-        // Returns nullptr if an entity doesn't have the specified component
-        // Prefix entity components with c_
-	PositionComponent* c_pos = entity->getComponent<PositionComponent>();
-	VelocityComponent* c_vel = entity->getComponent<VelocityComponent>();
-	CollisionComponent* c_col = entity->getComponent<CollisionComponent>();
+        void MoveSystem::update(const Timestep& ts, Entity* entity)
+        {
+            // This is how you can get components from an entity. 
+            // Returns nullptr if an entity doesn't have the specified component
+            // Prefix entity components with c_
+	    PositionComponent* c_pos = entity->getComponent<PositionComponent>();
+	    VelocityComponent* c_vel = entity->getComponent<VelocityComponent>();
+	    CollisionComponent* c_col = entity->getComponent<CollisionComponent>();
+    
+	    if (c_pos && c_vel) // In this case for the movement system it requires that the entity
+                                // has position and velocity components. This if statement is the same
+                                // as: "if (c_pos != nullptr && c_vel != nullptr)"
+	    { 
+                    // For now collision is disabled
+	    	    auto colliding = std::make_pair(false, false);
+		    	
+                    // Here is defined what the *&%$ the system does to the entity.
+                    // The movement system moves the entities position, taking it's velocity,
+                    // speed and delta time into account
+		    if (!colliding.first)
+		    	c_pos->position.x += c_vel->velocity.x * c_vel->speed * ts.asSeconds();
+		    if (!colliding.second)
+		    	c_pos->position.y += c_vel->velocity.y * c_vel->speed * ts.asSeconds();
 
-	if (c_pos && c_vel) // In this case for the movement system it requires that the entity
-                            // has position and velocity components. This if statement is the same
-                            // as: "if (c_pos != nullptr && c_vel != nullptr)"
-	{ 
-                // For now collision is disabled
-		auto colliding = std::make_pair(false, false);
-			
-                // Here is defined what the *&%$ the system does to the entity.
-                // The movement system moves the entities position, taking it's velocity,
-                // speed and delta time into account
-		if (!colliding.first)
-			c_pos->position.x += c_vel->velocity.x * c_vel->speed * ts.asSeconds();
-		if (!colliding.second)
-			c_pos->position.y += c_vel->velocity.y * c_vel->speed * ts.asSeconds();
-
-		c_vel->velocity.x = 0;
-		c_vel->velocity.y = 0;
-	}
-}
+		    c_vel->velocity.x = 0;
+		    c_vel->velocity.y = 0;
+	    }
+        }
 `
 
 Now that's good. We now know what entities are, how systems are implemented and how they work. But where are entities and system updated?!?
