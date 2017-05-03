@@ -13,11 +13,13 @@ Components are just a way to store some variables. You can look examples of them
 
 A System is responsible for the behaviour of entities. Let's look at an example in code:
 
-`   class System
-    {
-    public:
-        virtual void update(const Timestep& ts, Entity* entity) {};
-    };`
+```c++
+class System
+{
+public:
+    virtual void update(const Timestep& ts, Entity* entity) {};
+};
+```
 
 _The base class for systems. Each system has an update method which takes two parameters:
 1. Timestep: the time that has passed since the last update a.k.a delta time
@@ -33,21 +35,21 @@ The Level class.
 The level class has a vector of all the entities that are in the level. It also has a vector of all the systems that are active. 
 
 Systems are added in the Level constructor:
-`
-    m_updateSystems.push_back(std::make_unique<Framework::MoveSystem>());
-`
+```c++
+m_updateSystems.push_back(std::make_unique<Framework::MoveSystem>());
+```
 
 Each update of level the following code is called:
-`
-    for (uint i = 0; i < m_entities.size(); i++)
-        if (m_entities[i] != nullptr)
-        {
-	    Framework::Entity* e = m_entities[i];
-	    for (auto& system : m_updateSystems)
-	    	system->update(ts, e);
-	    e->update(ts);
-        }
-`
+```c++
+for (uint i = 0; i < m_entities.size(); i++)
+    if (m_entities[i] != nullptr)
+    {
+        Framework::Entity* e = m_entities[i];
+	for (auto& system : m_updateSystems)
+	    system->update(ts, e);
+    e->update(ts);
+}
+```
 _What is happening here? Each update we loop through all the entities that are in the level and for each of them we feed each system the entity. If you look above you can see an example of a system update method. The system then modifies entities components in whatever way it wants._
 
 Now RenderSystem is a special case. It is stored in level outside the vector of all other systems and it's called in the render method in the level class. All other systems are called 60 times a second while rendering needs to occur as fast as possible.
